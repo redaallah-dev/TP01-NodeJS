@@ -1,0 +1,146 @@
+{
+  "info": {
+    "_postman_id": "d6f9e3e0-2c4e-4c7d-9c3a-202612290001",
+    "name": "TP01 - Partie 2",
+    "description": "Tests GET, POST, CORS et route inexistante pour le TP Node.js / Express.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET - Accueil",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": []
+        },
+        "description": "Attendu : 200 OK et message de bienvenue."
+      },
+      "response": []
+    },
+    {
+      "name": "GET - Articles",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/stuff",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "stuff"
+          ]
+        },
+        "description": "Attendu : 200 OK et deux articles au format JSON."
+      },
+      "response": []
+    },
+    {
+      "name": "POST - Envoyer un article",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/stuff",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "stuff"
+          ]
+        },
+        "description": "Attendu : 201 Created. Les données sont affichées dans le Terminal.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Clavier\",\n  \"description\": \"Clavier mécanique USB\",\n  \"imageUrl\": \"https://example.com/clavier.jpg\",\n  \"price\": 250,\n  \"userId\": \"user2\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET - Vérifier liste inchangée",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/stuff",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "stuff"
+          ]
+        },
+        "description": "Attendu : 200 OK et toujours deux articles."
+      },
+      "response": []
+    },
+    {
+      "name": "GET - Contact 404",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/contact",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "contact"
+          ]
+        },
+        "description": "Attendu : 404 Not Found."
+      },
+      "response": []
+    },
+    {
+      "name": "OPTIONS - CORS",
+      "request": {
+        "method": "OPTIONS",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/stuff",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "stuff"
+          ]
+        },
+        "description": "Attendu : 204 No Content."
+      },
+      "response": []
+    }
+  ]
+}
